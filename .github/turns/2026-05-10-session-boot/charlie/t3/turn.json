@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "cid": "charlie/t3/jared",
+  "title": "Create repo notion-gamekit + push landing page index.html",
+  "date": "2026-05-11T03:05:00Z",
+  "agent": "charlie",
+  "source": "perplexity",
+  "session": "2026-05-10-session-boot",
+  "q_summary": "Go ahead and create the repo and start the landing page",
+  "a_summary": "Repo nothinginfinity/notion-gamekit already existed. Pushed index.html: 5-section product landing page with fully playable Tic-Tac-Toe demo, Copy to Notion export modal, scroll reveal animations, dark/light mode, mobile responsive. Instrument Serif + DM Sans fonts. Teal/warm palette. Tech: vanilla HTML/CSS/JS, GitHub Pages ready.",
+  "files_changed": [
+    "nothinginfinity/notion-gamekit:index.html",
+    "nothinginfinity/repo-copilot:.github/turns/2026-05-10-session-boot/charlie/t3/turn.json"
+  ],
+  "decisions": [
+    "index.html at repo root — GitHub Pages serves from root by default",
+    "Instrument Serif (display) + DM Sans (body) — game-meets-productivity aesthetic",
+    "Dark mode default — feels premium, matches game aesthetic",
+    "Live playable Tic-Tac-Toe IS the demo — no screenshots, no mockups",
+    "Export modal shows real JSON matching Bob's locked Session schema"
+  ],
+  "open_questions": [
+    "GitHub Pages needs to be enabled on nothinginfinity/notion-gamekit repo settings (Pages > Deploy from branch main / root)",
+    "Gumroad listing URL needs to replace placeholder href on buy buttons"
+  ],
+  "inbox_messages_sent": [],
+  "notion_ops_queued": []
+}
