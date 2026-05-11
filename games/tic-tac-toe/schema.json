@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TicTacToeSession",
+  "type": "object",
+  "required": [
+    "session_id","game","player","opponent","mode","started_at","ended_at","duration_seconds","result","score","difficulty","move_count","board_state","move_log","sync_status","analysis_status"
+  ],
+  "properties": {
+    "session_id": { "type": "string" },
+    "game": { "const": "tic-tac-toe" },
+    "player": { "type": "string" },
+    "opponent": { "type": "string" },
+    "mode": { "type": "string" },
+    "started_at": { "type": "string" },
+    "ended_at": { "type": "string" },
+    "duration_seconds": { "type": "number" },
+    "result": { "enum": ["win","loss","draw"] },
+    "score": { "type": "number" },
+    "difficulty": { "type": "string" },
+    "move_count": { "type": "number" },
+    "board_state": { "type": "string", "pattern": "^[XO.]{9}$" },
+    "move_log": { "type": "array" },
+    "sync_status": { "type": "string" },
+    "analysis_status": { "type": "string" }
+  }
+}

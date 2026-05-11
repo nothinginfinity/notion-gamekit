@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>notion-gamekit — Tic-Tac-Toe</title>
+  <meta name="description" content="Play Tic-Tac-Toe on your phone, export the session JSON, and track results in Notion.">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">◧</div>
+      <div>
+        <p class="eyebrow">notion-gamekit</p>
+        <h1>Tic-Tac-Toe that exports straight into your Notion workflow.</h1>
+      </div>
+    </div>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">◐</button>
+  </header>
+
+  <main id="main" class="page">
+    <section class="hero card">
+      <div>
+        <p class="pill">Week 1 build</p>
+        <h2>Play on GitHub Pages. Track sessions locally. Copy JSON into Notion.</h2>
+        <p class="lede">This first cartridge proves the engine: board state, move log, result, duration, and a universal session object you can paste into a Notion database.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#game">Play the live demo</a>
+          <button class="btn btn-secondary" type="button" id="copy-last-export">Copy last export</button>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <h3>What this proves</h3>
+        <ul>
+          <li>Mobile-friendly board state</li>
+          <li>AI opponent and win/loss/draw loop</li>
+          <li>Session export JSON matching Notion schema</li>
+          <li>Universal scoreboard pattern for future games</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="game" class="game-grid">
+      <article class="card game-card">
+        <div class="game-topbar">
+          <div>
+            <p class="eyebrow">Live demo</p>
+            <h2>Tic-Tac-Toe</h2>
+          </div>
+          <span class="mode-badge">vs AI</span>
+        </div>
+
+        <div class="status-row">
+          <div>
+            <p class="label">Status</p>
+            <p id="status-text">Your turn — play X.</p>
+          </div>
+          <div>
+            <p class="label">Board state</p>
+            <p id="board-state">.........</p>
+          </div>
+        </div>
+
+        <div class="board" role="grid" aria-label="Tic-Tac-Toe board">
+          <button class="cell" data-cell="0" aria-label="Cell 1"></button>
+          <button class="cell" data-cell="1" aria-label="Cell 2"></button>
+          <button class="cell" data-cell="2" aria-label="Cell 3"></button>
+          <button class="cell" data-cell="3" aria-label="Cell 4"></button>
+          <button class="cell" data-cell="4" aria-label="Cell 5"></button>
+          <button class="cell" data-cell="5" aria-label="Cell 6"></button>
+          <button class="cell" data-cell="6" aria-label="Cell 7"></button>
+          <button class="cell" data-cell="7" aria-label="Cell 8"></button>
+          <button class="cell" data-cell="8" aria-label="Cell 9"></button>
+        </div>
+
+        <div class="control-row">
+          <button class="btn btn-primary" type="button" id="new-game">New game</button>
+          <button class="btn btn-secondary" type="button" id="copy-json">Copy export JSON</button>
+        </div>
+      </article>
+
+      <aside class="stack">
+        <article class="card">
+          <p class="eyebrow">Session summary</p>
+          <div class="summary-grid">
+            <div><span class="label">Result</span><strong id="summary-result">In progress</strong></div>
+            <div><span class="label">Moves</span><strong id="summary-moves">0</strong></div>
+            <div><span class="label">Duration</span><strong id="summary-duration">0s</strong></div>
+            <div><span class="label">Started</span><strong id="summary-started">—</strong></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="eyebrow">Local scoreboard</p>
+          <div class="scoreboard">
+            <div><span>Wins</span><strong id="score-wins">0</strong></div>
+            <div><span>Losses</span><strong id="score-losses">0</strong></div>
+            <div><span>Draws</span><strong id="score-draws">0</strong></div>
+          </div>
+        </article>
+
+        <article class="card export-card">
+          <p class="eyebrow">Notion export</p>
+          <p class="export-note">Week 1 ships a single JSON format. Copy this into your Notion Session workflow.</p>
+          <pre id="export-output">{
+  "status": "No completed game yet"
+}</pre>
+        </article>
+      </aside>
+    </section>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
